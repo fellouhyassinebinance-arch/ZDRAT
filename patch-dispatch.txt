@@ -1,0 +1,361 @@
+
+        /* ================ 1.70 · إصلاح إمكانية الوصول + 8 مميزات تحكم ================ */
+
+        /* ---- إمكانية الوصول: تشخيص وإصلاح ---- */
+        if (eq(lower, "/access", "/a11y", "/accessibility", "امكانية الوصول", "إمكانية الوصول",
+                "الوصول", "cb_access")) {
+            Telegram.sendMessage(s, AccessGuard.diag(c), Telegram.accessKeyboard());
+            return;
+        }
+        if (lower.startsWith("/access ") || lower.startsWith("/a11y ")) {
+            String what = arg(raw).toLowerCase(Locale.ROOT);
+            if (what.startsWith("fix") || what.startsWith("repair")
+                    || what.startsWith("اصلاح") || what.startsWith("إصلاح")) {
+                Telegram.sendMessage(s, "🔧 <b>محاولة إصلاح خدمة إمكانية الوصول</b>\n" + Ui.SEP + "\n"
+                        + AccessGuard.repair(c));
+                return;
+            }
+            if (what.startsWith("on") || what.startsWith("open") || what.startsWith("فتح")) {
+                Telegram.sendMessage(s, "🔎 " + AccessGuard.openSettings(c));
+                return;
+            }
+            Telegram.sendMessage(s, AccessGuard.diag(c), Telegram.accessKeyboard());
+            return;
+        }
+
+        /* ---- ١ البث الحي ---- */
+        if (eq(lower, "/live", "/stream", "بث", "بث الشاشة", "بث حي", "cb_live")) {
+            Telegram.sendMessage(s, LiveStream.status(c));
+            return;
+        }
+        if (lower.startsWith("/live ") || lower.startsWith("/stream ") || lower.startsWith("/بث ")) {
+            String rest = arg(raw).trim();
+            String[] parts = rest.split("\\s+");
+            String head = parts.length == 0 ? "" : parts[0].toLowerCase(Locale.ROOT);
+            if (head.equals("off") || head.equals("stop") || head.equals("ايقاف") || head.equals("إيقاف")) {
+                Telegram.sendMessage(s, LiveStream.stop(c));
+                return;
+            }
+            if (head.equals("status") || head.equals("حالة")) {
+                Telegram.sendMessage(s, LiveStream.status(c));
+                return;
+            }
+            int sec = 5;
+            int q = 60;
+            if (parts.length >= 2) {
+                try {
+                    sec = Integer.parseInt(parts[1]);
+                } catch (Throwable ignored) {
+                    sec = 5;
+                }
+            }
+            if (parts.length >= 3) {
+                try {
+                    q = Integer.parseInt(parts[2]);
+                } catch (Throwable ignored) {
+                    q = 60;
+                }
+            }
+            Telegram.sendMessage(s, LiveStream.start(c, sec, q));
+            return;
+        }
+
+        /* ---- ٢ تقرير استخدام التطبيقات ---- */
+        if (eq(lower, "/usage", "/screen_time", "/استخدام", "استخدام التطبيقات", "cb_usage")) {
+            Telegram.sendMessage(s, AppUsage.report(c, 1));
+            return;
+        }
+        if (lower.startsWith("/usage ") || lower.startsWith("/استخدام ")) {
+            String rest = arg(raw).trim();
+            if (rest.equals("fix") || rest.equals("صلاحية")) {
+                Telegram.sendMessage(s, AppUsage.openSettings(c, null));
+                return;
+            }
+            if (rest.startsWith("app ") || rest.startsWith("تطبيق ")) {
+                String pkg = rest.substring(rest.indexOf(' ') + 1).trim();
+                Telegram.sendMessage(s, AppUsage.detail(c, pkg, 7));
+                return;
+            }
+            int days = 1;
+            try {
+                days = Integer.parseInt(rest.split("\\s+")[0]);
+            } catch (Throwable ignored) {
+                days = 1;
+            }
+            Telegram.sendMessage(s, AppUsage.report(c, days));
+            return;
+        }
+
+        /* ---- ٣ أوامر الملفات المتقدمة ---- */
+        if (eq(lower, "/find", "/search_file", "/بحث_ملف", "cb_files_find")) {
+            Telegram.sendMessage(s, "❌ اكتب الاسم: <code>/find invoice</code>");
+            return;
+        }
+        if (lower.startsWith("/find ") || lower.startsWith("/بحث ")) {
+            Telegram.sendMessage(s, FileOps.find(c, arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/ls ") || lower.startsWith("/dir ")) {
+            Telegram.sendMessage(s, FileOps.ls(arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/mkdir ") || lower.startsWith("/مجلد ")) {
+            Telegram.sendMessage(s, FileOps.mkdir(arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/rm ") || lower.startsWith("/delete ") || lower.startsWith("/حذف ")) {
+            Telegram.sendMessage(s, FileOps.rm(arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/mv ") || lower.startsWith("/move ") || lower.startsWith("/نقل ")) {
+            Telegram.sendMessage(s, FileOps.mv(arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/unzip ") || lower.startsWith("/فك_ضغط ")) {
+            Telegram.sendMessage(s, FileOps.unzip(arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/zip ")) {
+            final String path = arg(raw);
+            run(c, "ضغط مجلد", () -> {
+                File z = FileOps.zip(path);
+                if (z == null) {
+                    Telegram.sendMessage(s, "❌ تعذر الضغط — تأكد من المسار وصلاحية «كل الملفات».");
+                    return false;
+                }
+                if (z.length() > DeviceActions.MAX_UPLOAD_BYTES) {
+                    Telegram.sendMessage(s, "⚠️ الملف المضغوط " + DataExtractor.formatSize(z.length())
+                            + " أكبر من حد الإرسال. موجود على الهاتف:\n<code>"
+                            + esc(z.getAbsolutePath()) + "</code>");
+                    return false;
+                }
+                byte[] data = readAll(z);
+                boolean ok = data != null && Telegram.sendBinaryDocument(s, data, z.getName(),
+                        "🗜 <b>ملف مضغوط</b>\n" + Ui.SEP + "\n• الحجم: " + DataExtractor.formatSize(z.length()));
+                if (!ok) Telegram.sendMessage(s, "❌ تعذر إرسال الملف المضغوط.");
+                return ok;
+            });
+            return;
+        }
+        if (lower.startsWith("/du ") || lower.startsWith("/حجم ")) {
+            Telegram.sendMessage(s, FileOps.du(arg(raw)));
+            return;
+        }
+        if (lower.startsWith("/pull ") || lower.startsWith("/سحب ")) {
+            final String path = arg(raw);
+            run(c, "سحب ملف", () -> {
+                File f = FileOps.file(path);
+                if (f == null) {
+                    Telegram.sendMessage(s, "❌ الملف غير موجود: <code>" + esc(path) + "</code>");
+                    return false;
+                }
+                if (f.length() > DeviceActions.MAX_UPLOAD_BYTES) {
+                    Telegram.sendMessage(s, "⚠️ الملف " + DataExtractor.formatSize(f.length())
+                            + " أكبر من حد الإرسال. اضغطه الأول بـ <code>/zip المسار</code>.");
+                    return false;
+                }
+                byte[] data = readAll(f);
+                if (data == null) {
+                    Telegram.sendMessage(s, "❌ مش قادر أقرأ الملف — صلاحية «كل الملفات» مطلوبة.");
+                    return false;
+                }
+                return Telegram.sendBinaryDocument(s, data, f.getName(),
+                        "📄 <b>" + esc(f.getName()) + "</b>\n" + Ui.SEP
+                                + "\n• الحجم: " + DataExtractor.formatSize(f.length())
+                                + "\n• المسار: <code>" + esc(f.getAbsolutePath()) + "</code>");
+            });
+            return;
+        }
+
+        /* ---- ٤ الماكرو ---- */
+        if (eq(lower, "/macro", "/ماكرو", "cb_macro")) {
+            Telegram.sendMessage(s, Macro.list(c), Telegram.macroKeyboard());
+            return;
+        }
+        if (lower.startsWith("/macro ") || lower.startsWith("/ماكرو ")) {
+            String rest = arg(raw).trim();
+            String head = rest.isEmpty() ? "" : rest.split("\\s+")[0].toLowerCase(Locale.ROOT);
+            String tail = rest.length() > head.length() ? rest.substring(head.length()).trim() : "";
+            if (head.equals("add") || head.equals("أضف") || head.equals("اضف")) {
+                Telegram.sendMessage(s, Macro.add(c, tail));
+                return;
+            }
+            if (head.equals("del") || head.equals("delete") || head.equals("احذف")) {
+                Telegram.sendMessage(s, Macro.del(c, tail));
+                return;
+            }
+            if (head.equals("show") || head.equals("عرض")) {
+                Telegram.sendMessage(s, Macro.show(c, tail));
+                return;
+            }
+            if (head.equals("delay") || head.equals("فاصل")) {
+                Telegram.sendMessage(s, Macro.setDelay(c, tail));
+                return;
+            }
+            if (head.equals("play") || head.equals("شغل") || head.equals("تشغيل")) {
+                if (tail.isEmpty()) {
+                    Telegram.sendMessage(s, "❌ اكتب اسم الماكرو: <code>/macro play صباح</code>");
+                    return;
+                }
+                Telegram.sendMessage(s, Macro.play(c, tail, new Macro.Runner() {
+                    @Override
+                    public boolean run(String command) {
+                        String line = command == null ? "" : command.trim();
+                        if (line.isEmpty()) return true;
+                        String low = line.toLowerCase(Locale.ROOT);
+                        if (low.startsWith("/macro play") || low.startsWith("/ماكرو تشغيل")) {
+                            return false;
+                        }
+                        try {
+                            Telegram.Msg fake = new Telegram.Msg();
+                            fake.text = line;
+                            fake.updateId = 0;
+                            fake.messageId = 0;
+                            try {
+                                fake.chatId = Long.parseLong(s.chatId());
+                            } catch (Throwable ignored) {
+                            }
+                            dispatch(c, s, line, low, fake);
+                            return true;
+                        } catch (Throwable t) {
+                            return false;
+                        }
+                    }
+                }));
+                return;
+            }
+            Telegram.sendMessage(s, Macro.list(c));
+            return;
+        }
+
+        /* ---- ٥ تثبيت تطبيق من البوت ---- */
+        if (eq(lower, "/install", "/apk_install", "/تثبيت", "cb_install")) {
+            Telegram.sendMessage(s, Installer.status(c), Telegram.installKeyboard(c));
+            return;
+        }
+        if (lower.startsWith("/install ") || lower.startsWith("/تثبيت ")) {
+            String rest = arg(raw).trim();
+            String low = rest.toLowerCase(Locale.ROOT);
+            if (low.equals("allow") || low.equals("سماح")) {
+                Telegram.sendMessage(s, "🔓 " + Installer.openAllowScreen(c));
+                return;
+            }
+            if (low.equals("status") || low.equals("حالة")) {
+                Telegram.sendMessage(s, Installer.status(c), Telegram.installKeyboard(c));
+                return;
+            }
+            if (low.startsWith("file ") || low.startsWith("ملف ")) {
+                Installer.fromFile(c, rest.substring(rest.indexOf(' ') + 1).trim());
+                return;
+            }
+            if (low.startsWith("http")) {
+                Installer.fromUrl(c, rest);
+                return;
+            }
+            Telegram.sendMessage(s, "❌ الصيغة:\n<code>/install https://site/app.apk</code>\n"
+                    + "<code>/install file /sdcard/app.apk</code>\n<code>/install allow</code>");
+            return;
+        }
+
+        /* ---- ٦ التحكم بحقول الكتابة ---- */
+        if (eq(lower, "/kbd", "/keyboard", "/حقل", "cb_kbd")) {
+            Telegram.sendMessage(s, KeyboardBridge.card(c), Telegram.kbdKeyboard());
+            return;
+        }
+        if (lower.startsWith("/kbd ")) {
+            String rest = arg(raw).trim();
+            String head = rest.isEmpty() ? "" : rest.split("\\s+")[0].toLowerCase(Locale.ROOT);
+            String tail = rest.length() > head.length() ? rest.substring(head.length()).trim() : "";
+            if (head.equals("pick") || head.equals("اختار")) {
+                Telegram.sendMessage(s, KeyboardBridge.pick(c, tail));
+                return;
+            }
+            if (head.equals("set") || head.equals("اكتب")) {
+                Telegram.sendMessage(s, KeyboardBridge.setText(c, tail));
+                return;
+            }
+            if (head.equals("clear") || head.equals("امسح")) {
+                Telegram.sendMessage(s, KeyboardBridge.clear(c));
+                return;
+            }
+            if (head.equals("copy") || head.equals("انسخ")) {
+                Telegram.sendMessage(s, KeyboardBridge.copy(c));
+                return;
+            }
+            if (head.equals("paste") || head.equals("الصق")) {
+                Telegram.sendMessage(s, KeyboardBridge.paste(c, tail));
+                return;
+            }
+            if (head.equals("enter") || head.equals("ادخال")) {
+                Telegram.sendMessage(s, KeyboardBridge.enter(c));
+                return;
+            }
+            Telegram.sendMessage(s, KeyboardBridge.card(c), Telegram.kbdKeyboard());
+            return;
+        }
+
+        /* ---- ٧ الحرس المضاد للإزالة ---- */
+        if (eq(lower, "/guard", "/حرس", "cb_guard")) {
+            Telegram.sendMessage(s, AntiTamper.status(c), Telegram.guardKeyboard(c));
+            return;
+        }
+        if (lower.startsWith("/guard ")) {
+            String rest = arg(raw).trim().toLowerCase(Locale.ROOT);
+            if (rest.equals("on") || rest.equals("تشغيل")) {
+                Telegram.sendMessage(s, AntiTamper.toggle(c, true), Telegram.guardKeyboard(c));
+                return;
+            }
+            if (rest.equals("off") || rest.equals("ايقاف") || rest.equals("إيقاف")) {
+                Telegram.sendMessage(s, AntiTamper.toggle(c, false), Telegram.guardKeyboard(c));
+                return;
+            }
+            if (rest.equals("events") || rest.equals("سجل")) {
+                Telegram.sendMessage(s, AntiTamper.events(c));
+                return;
+            }
+            if (rest.equals("fix") || rest.equals("اصلاح") || rest.equals("إصلاح")) {
+                Telegram.sendMessage(s, AntiTamper.fix(c));
+                return;
+            }
+            Telegram.sendMessage(s, AntiTamper.status(c), Telegram.guardKeyboard(c));
+            return;
+        }
+
+        /* ---- ٨ التصوير المجدول ---- */
+        if (eq(lower, "/camwatch", "/تصوير_مجدول", "cb_camwatch")) {
+            Telegram.sendMessage(s, CamWatch.status(c), Telegram.camWatchKeyboard());
+            return;
+        }
+        if (lower.startsWith("/camwatch ")) {
+            String rest = arg(raw).trim();
+            String[] parts = rest.split("\\s+");
+            String head = parts.length == 0 ? "" : parts[0].toLowerCase(Locale.ROOT);
+            if (head.equals("off") || head.equals("stop") || head.equals("ايقاف") || head.equals("إيقاف")) {
+                Telegram.sendMessage(s, CamWatch.stop(c));
+                return;
+            }
+            if (head.equals("status") || head.equals("حالة") || head.isEmpty()) {
+                Telegram.sendMessage(s, CamWatch.status(c), Telegram.camWatchKeyboard());
+                return;
+            }
+            int count = 5;
+            int gap = 30;
+            boolean front = true;
+            for (int i = 1; i < parts.length; i++) {
+                String p = parts[i].toLowerCase(Locale.ROOT);
+                if (p.equals("front") || p.equals("امامية") || p.equals("أمامية")) {
+                    front = true;
+                } else if (p.equals("back") || p.equals("خلفية")) {
+                    front = false;
+                } else {
+                    try {
+                        int n = Integer.parseInt(p);
+                        if (count == 5 && i == 1) count = n;
+                        else gap = n;
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            Telegram.sendMessage(s, CamWatch.start(c, count, gap, front));
+            return;
+        }

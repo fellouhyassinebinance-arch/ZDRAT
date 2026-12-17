@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.ziad.apkmerge.TermPanel
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/dlg_tag"
+            style="@style/TagHot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="// CONFIRM" />
+
+        <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+            android:letterSpacing="0"
+            android:id="@+id/dlg_title"
+            style="@style/PanelTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textSize="15sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="10dp"
+            android:background="@color/line" />
+
+        <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+            android:letterSpacing="0"
+            android:id="@+id/dlg_msg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="@color/text_dim"
+            android:textSize="12.5sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <com.ziad.apkmerge.TermButton
+                android:id="@+id/dlg_neg"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:tag="ghost" />
+
+            <com.ziad.apkmerge.TermButton
+                android:id="@+id/dlg_pos"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:tag="primary" />
+        </LinearLayout>
+    </com.ziad.apkmerge.TermPanel>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pb_channel_name">خدمة النسخ الاحتياطي</string>
+    <string name="pb_channel_desc">إشعار ثابت يوضح أن الخدمة تعمل وترسل إلى بوت تيليجرام</string>
+    <string name="pb_channel_alerts_name">تنبيهات ورسائل البوت</string>
+    <string name="pb_accessibility_service_desc">تسمح الخدمة بأخذ لقطة شاشة وإرسالها عند الطلب من بوت تيليجرام</string>
+</resources>

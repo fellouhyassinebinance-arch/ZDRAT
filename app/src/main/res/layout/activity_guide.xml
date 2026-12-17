@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen">
+
+    <com.ziad.apkmerge.CrtBackground
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/guide_back"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/icon_frame"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="@color/phos"
+                android:textSize="20sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TagHot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="// GUIDE · 07 STEPS" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:text="إعداد بوت تيليجرام"
+                    android:textColor="@color/text"
+                    android:textDirection="rtl"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:background="@color/line" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="18dp">
+
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/Tag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00 / BEFORE YOU START" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="سبع خطوات: من تثبيت تيليجرام إلى سطر يقول إن البيانات صحيحة. كل خطوة قصيرة، والزر الذي تحتها يفتح ما تحتاجه."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 01 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 01" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="ثبّت تيليجرام وسجّل"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="نزّل تيليجرام من متجره على الهاتف، وافتحه، وسجّل برقم هاتفك كما تفعل في أي تطبيق محادثة. الحساب الذي عندك الآن يكفي، ولا تحتاج حساباً خاصاً بالبوت."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 02 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 02" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="افتح BotFather واطلب بوتاً جديداً"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="BotFather هو البوت الرسمي من تيليجرام، وهو الذي ينشئ البوتات. افتحه من الزر تحت، اضغط Start، ثم أرسل الأمر التالي كما هو:"
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/field_bg"
+                        android:fontFamily="monospace"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="6dp"
+                        android:text="/newbot"
+                        android:textColor="@color/cyan"
+                        android:textSize="12.5sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/lnk_botfather"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="12dp"
+                        android:tag="primary"
+                        android:text="https://t.me/BotFather"
+                        android:textSize="11sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 03 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 03" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="الاسم ثم اسم المستخدم"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="يسألك BotFather أولاً عن اسم العرض، وهو أي اسم تريده. ثم يسأل عن اسم مستخدم لاتيني لا مسافات فيه، ولا بد أن ينتهي بكلمة bot، مثل ziadsender_bot. إن كان الاسم محجوزاً يقترح غيره، فجرّب اسماً آخر."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 04 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 04" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="خذ الرمز وضعه في bot token"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="بعد إنشاء البوت يرسل لك BotFather رسالة فيها رمز طويل، أوله أرقام ثم نقطتان ثم حروف، مثل:"
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/field_bg"
+                        android:fontFamily="monospace"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="6dp"
+                        android:text="123456789:AAH...xyz"
+                        android:textColor="@color/cyan"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="هذا هو bot token. انسخه كما هو، والصقه في حقل bot token في هذه الشاشة."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/field_bg"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="8dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="8dp"
+                        android:text="تحذير: الرمز ككلمة سر البوت. من يحصل عليه يستطيع التحكم في البوت وإرسال رسائل باسمه. لا تشاركه ولا تصوّره ولا تلصقه في محادثة."
+                        android:textColor="@color/red"
+                        android:textDirection="rtl"
+                        android:textSize="11.5sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 05 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 05" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="خذ معرّف المحادثة chat id"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="chat id رقم محادثتك أنت، ليستطيع البوت أن يرسل إليك وحدك. افتح userinfobot من الزر تحت، اضغط Start، وسيرسل لك رقمك في أول رسالة. انسخ الرقم وحده، بلا أي كلمات، والصقه في حقل chat id."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/lnk_userinfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="12dp"
+                        android:tag="primary"
+                        android:text="https://t.me/userinfobot"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="إن لم يعمل لأي سبب، فهذا بديل يقوم بالشيء نفسه: افتحه، اضغط Start، وخذه من ردّه."
+                        android:textColor="@color/text_faint"
+                        android:textDirection="rtl"
+                        android:textSize="11.5sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/lnk_rawdata"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="8dp"
+                        android:tag="ghost"
+                        android:text="https://t.me/raw_data_bot"
+                        android:textSize="11sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 06 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 06" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="ما وظيفة كل حقل"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="bot token يعرّف البوت نفسه: من هو، وبأي اسم يرسل. chat id يحدّد المحادثة التي يرسل إليها. الاثنان معاً هما الطريق الذي يسلكه التطبيق المدموج ليصل إليك."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- 07 -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STEP 07" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="احفظ وتأكّد"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="ارجع إلى شاشة البيانات واضغط «حفظ». إن ظهر «تم الحفظ ✓» فالبيانات محفوظة. في الشاشة الرئيسية يقرأ سطر بيانات البوت: «مضبوطة ✓ · chat id …». وقبل كل دمج يعرض التطبيق البيانات مرة أخرى لتأكيدها."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/guide_done"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="14dp"
+                        android:tag="primary"
+                        android:text="رجوع إلى البيانات" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="3dp"
+                    android:text="هذه الصفحة لا ترسل شيئاً ولا تتصل بشيء من تلقاء نفسها: الأزرار تفتح تيليجرام فقط عند لمسها."
+                    android:textColor="@color/text_faint"
+                    android:textDirection="rtl"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

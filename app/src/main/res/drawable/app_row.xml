@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- an app row: the card it always had, plus a visible press before anything else happens -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#6600E5FF">
+    <item android:drawable="@drawable/card_bg" />
+</ripple>

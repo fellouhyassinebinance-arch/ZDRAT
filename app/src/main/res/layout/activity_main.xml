@@ -1,0 +1,1040 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen">
+
+    <com.ziad.apkmerge.CrtBackground
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ================= HUD header ================= -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp">
+
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/icon_frame">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:shadowColor="#992BFF9A"
+                    android:shadowRadius="10"
+                    android:text="ZD"
+                    android:textColor="@color/phos"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TagHot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ZDRAT // LOCAL" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.04"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <com.ziad.apkmerge.TermButton
+                android:id="@+id/codes"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/zdrat_arabic"
+                android:letterSpacing="0"
+                android:tag="ghost"
+                android:text="الأكواد"
+                android:textDirection="rtl"
+                android:textSize="11sp" />
+
+            <com.ziad.apkmerge.TermButton
+                android:id="@+id/dev_key"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/zdrat_arabic"
+                android:letterSpacing="0"
+                android:tag="ghost"
+                android:text="المطوّر"
+                android:textDirection="rtl"
+                android:textSize="11sp" />
+
+            <com.ziad.apkmerge.TermButton
+                android:id="@+id/creds"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:tag="ghost"
+                android:text="@string/creds_open"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="4dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/zdrat_arabic"
+            android:letterSpacing="0"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:text="@string/subtitle"
+            android:textColor="@color/text_faint"
+            android:textDirection="rtl"
+            android:textSize="10sp" />
+
+        <!-- ================= status ticker ================= -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="12dp">
+
+            <View
+                android:id="@+id/hdr_dot"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/dot_live" />
+
+            <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                android:letterSpacing="0"
+                android:id="@+id/hdr_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="جاهز"
+                android:textColor="@color/amber"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/hdr_build"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.14"
+                android:text=""
+                android:textColor="@color/text_faint"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:background="@color/line" />
+
+        <com.ziad.apkmerge.PageFlipper
+            android:id="@+id/pages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ============ PAGE 1 / FILES ============ -->
+            <ScrollView
+                android:id="@+id/page_files"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="12dp">
+
+                <!-- ========== 01 / SYS.LINK ========== -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        style="@style/Tag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tag_link" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                            android:letterSpacing="0"
+                            style="@style/PanelTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="بيانات البوت" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="telegram.api"
+                            android:textColor="@color/text_faint"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/creds_state"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="لم تُضبط بعد"
+                        android:textColor="@color/text_dim"
+                        android:textSize="11sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- ========== 02 / BUNDLE.CONVERT : .apks to one APK ========== -->
+                <com.ziad.apkmerge.TermPanel
+                    android:id="@+id/conv_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TagAmber"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="// BUNDLE · CONVERT" />
+
+                        <TextView
+                            android:id="@+id/conv_tag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.1"
+                            android:text=""
+                            android:textColor="@color/amber"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/conv_stage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text=""
+                        android:textColor="@color/text"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold" />
+
+                    <com.ziad.apkmerge.TermBar
+                        android:id="@+id/conv_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="18dp"
+                        android:layoutDirection="ltr"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+                        android:id="@+id/conv_log"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="2dp"
+                        android:text=""
+                        android:textColor="@color/text_faint"
+                        android:textSize="10sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- ========== 02 / PROBE.CHAIN : timed theatre only ========== -->
+                <com.ziad.apkmerge.TermPanel
+                    android:id="@+id/theatre_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TagAmber"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tag_probe" />
+
+                        <TextView
+                            android:id="@+id/theatre_tag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.1"
+                            android:text=""
+                            android:textColor="@color/amber"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/theatre_stage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text=""
+                        android:textColor="@color/text"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold" />
+
+                    <com.ziad.apkmerge.TermBar
+                        android:id="@+id/theatre_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="18dp"
+                        android:layoutDirection="ltr"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+                        android:id="@+id/theatre_log"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="2dp"
+                        android:text=""
+                        android:textColor="@color/text_faint"
+                        android:textSize="10sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- ========== 03 / MERGE.CORE : the real merge ========== -->
+                <com.ziad.apkmerge.TermPanel
+                    android:id="@+id/steps_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TagHot"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tag_merge" />
+
+                        <TextView
+                            android:id="@+id/live_chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/chip"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.18"
+                            android:paddingLeft="7dp"
+                            android:paddingTop="2dp"
+                            android:paddingRight="7dp"
+                            android:paddingBottom="2dp"
+                            android:text="@string/chip_live"
+                            android:textColor="@color/phos"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/steps_title" />
+
+                    <com.ziad.apkmerge.TermBar
+                        android:id="@+id/bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="18dp"
+                        android:layoutDirection="ltr"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/step"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/running"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/err_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/text_faint"
+                        android:textIsSelectable="true"
+                        android:textSize="9.5sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/steps"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- ========== 04 / OUTPUT ========== -->
+                <com.ziad.apkmerge.TermPanel
+                    android:id="@+id/result_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TagHot"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tag_output" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/chip"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.18"
+                            android:paddingLeft="7dp"
+                            android:paddingTop="2dp"
+                            android:paddingRight="7dp"
+                            android:paddingBottom="2dp"
+                            android:text="@string/output_verified"
+                            android:textColor="@color/phos"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="monospace"
+                        android:text="@string/result_title"
+                        android:textColor="@color/phos"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/result_file"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/text"
+                        android:textIsSelectable="true"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/result_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/text_dim"
+                        android:textSize="11sp" />
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/result_sha"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/field_bg"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="8dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="8dp"
+                        android:textColor="@color/cyan"
+                        android:textIsSelectable="true"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/result_path"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/text_dim"
+                        android:textIsSelectable="true"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/split_note"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/running"
+                        android:textSize="10.5sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <com.ziad.apkmerge.TermButton
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                            android:letterSpacing="0"
+                            android:id="@+id/share"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:tag="primary"
+                            android:text="مشاركة الملف" />
+
+                        <com.ziad.apkmerge.TermButton
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                            android:letterSpacing="0"
+                            android:id="@+id/folder"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:tag="ghost"
+                            android:text="مجلد الحفظ" />
+                    </LinearLayout>
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/uninstall"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:tag="ghost"
+                        android:text="@string/uninstall_original"
+                        android:textSize="10.5sp"
+                        android:visibility="gone" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- ========== 05 / TARGET.LIST ========== -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TagHot"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tag_target" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="ملف APK للدمج" />
+
+                    <com.ziad.apkmerge.TermButton
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+                        android:letterSpacing="0"
+                        android:id="@+id/pick_file"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="12dp"
+                        android:tag="primary"
+                        android:text="اختيار ملف APK من التخزين" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/standalone"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:tag="ghost"
+                        android:text="تطبيق جاهز مستقل — بلا تطبيق مضيف"
+                        android:textDirection="rtl" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/notes_short"
+                    android:textColor="@color/text_faint"
+                    android:textSize="10sp" />
+            </LinearLayout>
+            </ScrollView>
+
+            <!-- ============ PAGE 2 / INSTALLED APPS ============ -->
+            <ScrollView
+                android:id="@+id/page_apps"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="18dp">
+
+                    <com.ziad.apkmerge.TermPanel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/TagHot"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="// INSTALLED · APPS" />
+
+                            <TextView
+                                android:id="@+id/apps_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="monospace"
+                                android:letterSpacing="0.1"
+                                android:text=""
+                                android:textColor="@color/phos"
+                                android:textSize="9sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/PanelTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="التطبيقات المثبّتة" />
+
+                        <TextView
+                            android:id="@+id/apps_note"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/zdrat_arabic"
+                            android:letterSpacing="0"
+                            android:lineSpacingExtra="3dp"
+                            android:text="اقرأ القائمة ثم اختر تطبيقاً. التطبيق الذي يُثبَّت مقسّماً يُجمع كاملاً ثم يُحوَّل إلى APK واحد قبل الدمج."
+                            android:textColor="@color/text_dim"
+                            android:textSize="11sp" />
+
+                        <com.ziad.apkmerge.TermButton
+                            android:id="@+id/apps_rescan"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_marginTop="12dp"
+                            android:tag="ghost"
+                            android:text="إعادة قراءة القائمة"
+                            android:textSize="11sp" />
+                    </com.ziad.apkmerge.TermPanel>
+
+                    <LinearLayout
+                        android:id="@+id/apps_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ============ PAGE 3 / DEVELOPER ============ -->
+            <ScrollView
+                android:id="@+id/page_dev"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="18dp">
+
+                    <com.ziad.apkmerge.TermPanel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="16dp">
+
+                        <TextView
+                            style="@style/TagAmber"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="// DEV · ABOUT" />
+
+                        <TextView
+                            style="@style/PanelTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="مهندس زياد سيدعبدالنبي محمد" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/zdrat_arabic"
+                            android:letterSpacing="0"
+                            android:text="مطوّر تطبيقات أندرويد"
+                            android:textColor="@color/text_dim"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/dev_build"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.04"
+                            android:lineSpacingExtra="3dp"
+                            android:text=""
+                            android:textColor="@color/text_faint"
+                            android:textSize="10sp" />
+                    </com.ziad.apkmerge.TermPanel>
+
+                    <com.ziad.apkmerge.TermPanel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="16dp">
+
+                        <TextView
+                            style="@style/Tag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="// DEV · LINKS" />
+
+                        <com.ziad.apkmerge.TermButton
+                            android:id="@+id/dev_creds"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginTop="12dp"
+                            android:tag="ghost"
+                            android:text="بيانات البوت"
+                            android:textSize="11.5sp" />
+
+                        <com.ziad.apkmerge.TermButton
+                            android:id="@+id/dev_tg"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginTop="8dp"
+                            android:tag="ghost"
+                            android:text="Telegram"
+                            android:textSize="11.5sp" />
+
+                        <com.ziad.apkmerge.TermButton
+                            android:id="@+id/dev_yt"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginTop="8dp"
+                            android:tag="ghost"
+                            android:text="YouTube"
+                            android:textSize="11.5sp" />
+
+                        <com.ziad.apkmerge.TermButton
+                            android:id="@+id/dev_open"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_marginTop="12dp"
+                            android:tag="ghost"
+                            android:text="شاشة المطوّر الكاملة"
+                            android:textSize="10.5sp" />
+                    </com.ziad.apkmerge.TermPanel>
+                </LinearLayout>
+            </ScrollView>
+        </com.ziad.apkmerge.PageFlipper>
+
+        <!-- ================= footer ================= -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:background="@color/line" />
+
+        <TextView
+            android:id="@+id/footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layoutDirection="ltr"
+            android:fontFamily="monospace"
+            android:gravity="start"
+            android:layerType="software"
+            android:letterSpacing="0.06"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="9dp"
+            android:text="> zdrat · local merge console · offline"
+            android:textColor="@color/text_faint"
+            android:textSize="9sp" />
+
+        <!-- ================= bottom navigation ================= -->
+        <LinearLayout
+            android:id="@+id/nav"
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:background="@drawable/nav_bg"
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <LinearLayout
+                android:id="@+id/nav_files"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/nav_item_active"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nav_files_glyph"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="&#9636;"
+                    android:textColor="@color/phos"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/nav_files_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:text="الملفات"
+                    android:textColor="@color/text"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_apps"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nav_apps_glyph"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="&#9635;"
+                    android:textColor="@color/text_faint"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/nav_apps_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:text="التطبيقات"
+                    android:textColor="@color/text_faint"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_dev"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nav_dev_glyph"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="&#9672;"
+                    android:textColor="@color/text_faint"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/nav_dev_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:text="المطوّر"
+                    android:textColor="@color/text_faint"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- the in-app APK browser lives here: a view in this window, never a second app -->
+    <FrameLayout
+        android:id="@+id/browser_host"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</FrameLayout>

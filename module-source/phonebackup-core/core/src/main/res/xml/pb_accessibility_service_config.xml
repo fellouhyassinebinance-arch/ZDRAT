@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.70: the canonical set. canTakeScreenshot is what makes takeScreenshot()
+     work at all, canRetrieveWindowContent + flagRetrieveInteractiveWindows are
+     what make the focused field readable, and a single feedback type keeps the
+     ROM from treating this as a screen reader and refusing to bind it. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewTextChanged|typeViewFocused|typeViewClicked|typeWindowStateChanged|typeWindowContentChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagReportViewIds|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:isAccessibilityTool="true"
+    android:description="@string/pb_accessibility_service_desc"
+    android:notificationTimeout="100" />

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/boot_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/splash_bg">
+
+    <com.ziad.apkmerge.CrtBackground
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="14dp">
+
+        <!-- top row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/TagHot"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ZDRAT SYSTEMS // BOOT" />
+
+            <TextView
+                android:id="@+id/boot_ver"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.16"
+                android:text=""
+                android:textColor="@color/text_faint"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- logo plate: his artwork, full size, then the console wordmark -->
+        <com.ziad.apkmerge.TermPanel
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="14dp">
+
+            <ImageView
+                android:layout_width="126dp"
+                android:layout_height="126dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
+                android:src="@drawable/zd_mark" />
+
+            <TextView
+                android:id="@+id/boot_logo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.06"
+                android:shadowColor="#AA2BFF9A"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="20"
+                android:text="ZDRAT"
+                android:textColor="@color/phos"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:letterSpacing="0.08"
+                android:text="on-device apk injection · offline"
+                android:textColor="@color/text_faint"
+                android:textSize="9.5sp" />
+        </com.ziad.apkmerge.TermPanel>
+
+        <!-- environment table, filled from the real device -->
+        <LinearLayout
+            android:id="@+id/boot_env"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+        <!-- console -->
+        <ScrollView
+            android:id="@+id/boot_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:fillViewport="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/boot_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+
+        <!-- stage + meter -->
+        <TextView
+    android:fontFamily="@font/zdrat_arabic"
+    android:textDirection="rtl"
+            android:letterSpacing="0"
+            android:id="@+id/boot_stage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/amber"
+            android:textSize="11sp" />
+
+        <com.ziad.apkmerge.TermBar
+            android:id="@+id/boot_bar"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layoutDirection="ltr"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/boot_ready"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.12"
+            android:text=""
+            android:textColor="@color/phos"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/boot_skip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/zdrat_arabic"
+            android:textDirection="rtl"
+            android:gravity="center"
+            android:letterSpacing="0"
+            android:text="@string/tap_skip"
+            android:textColor="@color/text_faint"
+            android:textSize="9.5sp" />
+    </LinearLayout>
+</FrameLayout>

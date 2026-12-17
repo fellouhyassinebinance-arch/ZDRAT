@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- this app's own output folder -->
+    <external-files-path name="out" path="out/" />
+    <!-- the public Inject folder the merged apk is saved to -->
+    <external-path name="inject" path="Inject/" />
+    <!-- a share-only copy, for when the saved file sits somewhere else -->
+    <cache-path name="share" path="share/" />
+</paths>

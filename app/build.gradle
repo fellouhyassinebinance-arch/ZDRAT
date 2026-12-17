@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ziad.apkmerge'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.ziad.apkmerge"
+        minSdk 26
+        targetSdk 35
+        versionCode 80
+        versionName "1.70"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/zdrat.jks")
+            storePassword "phonebackup2026"
+            keyAlias "phonebackup"
+            keyPassword "phonebackup2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    sourceSets {
+        main {
+            /* the merge engine lives in exactly one place: core/src */
+            java.srcDirs += ['../core/src']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/*.kotlin_module']
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.android.tools.build:apksig:9.5.3'
+    // apksig 9.x is compiled from Kotlin and does not declare the stdlib itself.
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.10'
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/screen</item>
+        <item name="android:colorAccent">@color/phos</item>
+        <item name="android:colorPrimary">@color/screen</item>
+        <item name="android:statusBarColor">@color/screen</item>
+        <item name="android:navigationBarColor">@color/screen</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_dim</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="SplashTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:statusBarColor">@color/splash_bg</item>
+        <item name="android:navigationBarColor">@color/splash_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="DialogTheme" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+        <item name="android:windowMinWidthMajor">86%</item>
+        <item name="android:windowMinWidthMinor">86%</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <!-- small uppercase monospace tag, the "01 / SYS.LINK" line on a panel -->
+    <style name="Tag">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:letterSpacing">0.26</item>
+        <item name="android:textColor">@color/text_faint</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TagHot">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:letterSpacing">0.26</item>
+        <item name="android:textColor">@color/phos</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TagAmber">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:letterSpacing">0.26</item>
+        <item name="android:textColor">@color/amber</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="PanelTitle">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="FieldLabel">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">9.5sp</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textColor">@color/text_faint</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Mono">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_dim</item>
+    </style>
+
+    <style name="MonoBright">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="MonoFaint">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/text_faint</item>
+    </style>
+
+
+    <!-- the three sort chips above the file list -->
+    <style name="SortChip">
+        <item name="android:fontFamily">@font/zdrat_arabic</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:background">@drawable/icon_frame</item>
+        <item name="android:textColor">@color/text_dim</item>
+    </style>
+
+    <!-- kept for older layouts -->
+    <style name="Eyebrow">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:letterSpacing">0.26</item>
+        <item name="android:textColor">@color/text_faint</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="EyebrowAccent">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:letterSpacing">0.26</item>
+        <item name="android:textColor">@color/phos</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="CardTitle">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="CardLabel">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+</resources>

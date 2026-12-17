@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ZDRAT 1.28 palette: a phosphor terminal, not neon cards.
+  Old colour names are kept as aliases so any drawable or line of code that
+  still asks for them resolves to the new terminal colours instead of failing.
+-->
+<resources>
+    <color name="screen">#03060A</color>
+    <color name="screen2">#061019</color>
+    <color name="panel">#06101A</color>
+    <color name="panel2">#08151F</color>
+    <color name="line">#0F2A33</color>
+    <color name="line_hot">#1E4E57</color>
+
+    <color name="phos">#2BFF9A</color>
+    <color name="phos_dim">#16A96A</color>
+    <color name="amber">#FFB020</color>
+    <color name="cyan">#35E1FF</color>
+    <color name="red">#FF3B5C</color>
+
+    <color name="text">#D8F5E9</color>
+    <color name="text_dim">#7FA398</color>
+    <color name="text_faint">#44635C</color>
+    <color name="on_phos">#00110A</color>
+    <color name="splash_bg">#02050A</color>
+
+    <!-- legacy aliases -->
+    <color name="grid">#0A1A20</color>
+    <color name="surface">#06101A</color>
+    <color name="surface2">#0A1A22</color>
+    <color name="card">#06101A</color>
+    <color name="stroke">#0F2A33</color>
+    <color name="primary">#2BFF9A</color>
+    <color name="primary_dark">#16A96A</color>
+    <color name="accent2">#35E1FF</color>
+    <color name="done">#2BFF9A</color>
+    <color name="running">#FFB020</color>
+    <color name="failed">#FF3B5C</color>
+    <color name="on_primary">#00110A</color>
+</resources>

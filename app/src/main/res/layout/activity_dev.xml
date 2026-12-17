@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen">
+
+    <com.ziad.apkmerge.CrtBackground
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/dev_back"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/icon_frame"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="@color/phos"
+                android:textSize="20sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TagHot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="// DEV · ZDRAT" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:text="المطوّر"
+                    android:textColor="@color/text"
+                    android:textDirection="rtl"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:background="@color/line" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="18dp">
+
+                <!-- identity -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        style="@style/Tag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="01 / ID" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="3dp"
+                        android:text="مهندس زياد سيدعبدالنبي محمد"
+                        android:textColor="@color/text"
+                        android:textDirection="rtl"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/dev_name_latin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="monospace"
+                        android:text="Engineer Ziad Sayed Abdelnabi Mohamed"
+                        android:textColor="@color/text_dim"
+                        android:textSize="11sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@color/line" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="مطوّر تطبيقات أندرويد"
+                        android:textColor="@color/phos"
+                        android:textDirection="rtl"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="أدوات أندرويد تعمل على الجهاز نفسه، بلا سيرفر وبلا حساب. هذا التطبيق واحد منها: يدمج الموديول داخل التطبيقات ويوقّع الملف الناتج على الهاتف."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/dev_build"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/field_bg"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="8dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="8dp"
+                        android:text=""
+                        android:textColor="@color/cyan"
+                        android:textSize="10sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <!-- contact -->
+                <com.ziad.apkmerge.TermPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        style="@style/TagHot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="02 / CONTACT" />
+
+                    <TextView
+                        style="@style/PanelTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="للتواصل والدعم"
+                        android:textDirection="rtl" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:lineSpacingExtra="4dp"
+                        android:text="اختر الطريقة الأنسب لك. الأزرار تفتح التطبيق المناسب فقط عند اللمس."
+                        android:textColor="@color/text_dim"
+                        android:textDirection="rtl"
+                        android:textSize="11.5sp" />
+
+                    <!-- whatsapp -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="واتساب والهاتف"
+                        android:textColor="@color/text"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="monospace"
+                        android:text="https://wa.me/201221124597"
+                        android:textColor="@color/cyan"
+                        android:textIsSelectable="true"
+                        android:textSize="10sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/lnk_whatsapp"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="8dp"
+                        android:tag="primary"
+                        android:text="WhatsApp"
+                        android:textSize="11.5sp" />
+
+                    <!-- telegram -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="تيليجرام"
+                        android:textColor="@color/text"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="monospace"
+                        android:text="https://t.me/ENG_ZIAD_SAYED"
+                        android:textColor="@color/cyan"
+                        android:textIsSelectable="true"
+                        android:textSize="10sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/lnk_telegram"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="8dp"
+                        android:tag="ghost"
+                        android:text="Telegram"
+                        android:textSize="11.5sp" />
+
+                    <!-- youtube -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/zdrat_arabic"
+                        android:letterSpacing="0"
+                        android:text="قناة يوتيوب"
+                        android:textColor="@color/text"
+                        android:textDirection="rtl"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="2dp"
+                        android:text="https://youtube.com/@ziadai-n1?si=dPJvl1XbBrRgmCL5"
+                        android:textColor="@color/cyan"
+                        android:textIsSelectable="true"
+                        android:textSize="10sp" />
+
+                    <com.ziad.apkmerge.TermButton
+                        android:id="@+id/lnk_youtube"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="8dp"
+                        android:tag="ghost"
+                        android:text="YouTube"
+                        android:textSize="11.5sp" />
+                </com.ziad.apkmerge.TermPanel>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/zdrat_arabic"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="3dp"
+                    android:text="ZDRAT · كل العمل داخل الهاتف، بلا اتصال بأي سيرفر."
+                    android:textColor="@color/text_faint"
+                    android:textDirection="rtl"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZDRAT</string>
+    <string name="splash_tag">دمج احترافي داخل الهاتف</string>
+    <string name="app_name_old">Inject App</string>
+    <string name="subtitle">يدمج موديول Inject App داخل أي تطبيق</string>
+    <string name="steps_title">خطوات الدمج</string>
+    <string name="result_title">الملف الجاهز</string>
+    <string name="notes_short">لا يثبّت التطبيق شيئاً بنفسه: ينتج ملف APK موقّعاً ويحفظه في مجلد التنزيلات. التثبيت من مدير الملفات. بصمة التطبيق تتغيّر، فلازم إزالة النسخة الأصلية أولاً (تُفقد بياناتها).</string>
+    <string name="pick">التطبيقات المثبّتة</string>
+    <string name="share">مشاركة الـAPK</string>
+    <string name="folder">فتح مجلد الملف</string>
+    <string name="share_title">مشاركة الـAPK</string>
+    <string name="storage_label">الملف محفوظ في المجلد:</string>
+    <string name="uninstall_original">إزالة النسخة الأصلية (تفقد بياناتها)</string>
+    <string name="confirm_title">دمج الموديول</string>
+    <string name="confirm_body">سيتم إنشاء نسخة معدّلة من هذا التطبيق. تستمر العملية دقيقة تقريباً. هل تريد المتابعة؟</string>
+    <string name="confirm_uninstall">سيتم إزالة النسخة الأصلية من الجهاز، وستفقد بياناتها (الحسابات، الإعدادات، الملفات داخل التطبيق). هل تريد المتابعة؟</string>
+    <string name="ok">متابعة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="starting">جارٍ البدء…</string>
+    <string name="allow_install_title">السماح بالتثبيت</string>
+    <string name="allow_install_body">هذا التطبيق يحتاج إذن «تثبيت تطبيقات غير معروفة» ليتمكن من تسليم النسخة المعدّلة للمثبّت. سيُفتح الإعداد الآن.</string>
+    <string name="system_app">تطبيق نظام</string>
+
+    <!-- 1.28 terminal chrome -->
+    <string name="tag_link">01 / SYS.LINK</string>
+    <string name="tag_probe">02 / PROBE.CHAIN</string>
+    <string name="tag_merge">03 / MERGE.CORE</string>
+    <string name="tag_output">04 / OUTPUT</string>
+    <string name="tag_target">05 / TARGET.LIST</string>
+    <string name="chip_live">LIVE</string>
+    <string name="chip_idle">IDLE</string>
+    <string name="rescan">إعادة الفحص</string>
+    <string name="scan_running">جارٍ فحص التطبيقات…</string>
+    <string name="scan_done">تمّ الفحص — اختر تطبيقاً</string>
+    <string name="tap_skip">لمسة في أي مكان للتخطّي</string>
+    <string name="creds_open">ضبط</string>
+    <string name="output_verified">VERIFIED</string>
+</resources>
