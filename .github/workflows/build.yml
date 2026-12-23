@@ -3,39 +3,30 @@ name: Build ZDRAT APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android 35 & Build-Tools 35.0.0
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK 35
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Prepare missing LIBS jars
+      - name: Prepare LIBS
         run: |
           mkdir -p /tmp/libs
           curl -sSL -o /tmp/libs/apksig-9.5.3.jar \
             "https://repo1.maven.org/maven2/com/android/tools/build/apksig/8.7.2/apksig-8.7.2.jar" || true
           curl -sSL -o /tmp/libs/kotlin-stdlib-2.2.10.jar \
             "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.jar" || true
-          ls -lh /tmp/libs
-
-      - name: Build APK with build-local.sh
+      - name: Build APK
         env:
           ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
           LIBS: /tmp/libs
@@ -43,9 +34,7 @@ jobs:
           chmod +x build-local.sh
           mkdir -p out
           ./build-local.sh 1.68 77 "$GITHUB_WORKSPACE/out/ZDRAT-1.68.apk"
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: ZDRAT-apk
           path: out/*.apk
